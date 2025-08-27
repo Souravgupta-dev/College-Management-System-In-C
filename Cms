@@ -1,0 +1,478 @@
+#include<stdio.h>
+#include <time.h>
+#include<stdlib.h>
+#include<string.h>
+// Data Structure For Student Info Adding
+typedef struct List{
+    char name[100];
+    char stream[100];
+    char branch[100];
+    char address[100];
+    char gender[10];
+    long int rollNo;
+    long int phoneNumber;
+    int age;
+}info;
+// Data Structure For Faculty Info Adding
+typedef struct fac{
+    char name[100];
+    char gender[10];
+    char branch[100];
+    char address[100];
+    long int contactno;
+    int workExp;
+    int id;
+}faculty;
+// Data Structure For Subject Info Adding
+typedef struct sub{
+    char subName[100];
+    int subCode;
+    int credit;
+}subject;
+// Function to add student info
+int student_add(struct List *add);
+//Function To Search By Roll No Or By Steam
+void search_std(struct List *search,int Range);
+
+//Displaying The Student's Info 
+void display_std(struct List *display,int rAnge);
+// Deleting The Student Info 
+int delete_std(struct List *del,int count);
+
+//Function For Adding Faculty Info
+int add_fac(struct fac *add);
+   
+//Function To Display Of Faculty
+void display_faculty(struct fac *display,int RANGE);
+
+//Function To Search Faculty By Branch
+void search_fac(struct fac *find,int range);
+//Function To Delete Faculty
+void delete_fac(struct fac *delete ,int count);
+
+
+//Function To Add Subject 
+int add_subject(struct sub *Add);
+
+//Function To Display All The Subjects 
+void display_sub(struct sub *show,int num);
+
+// Function To Search Subject
+void search_sub(struct sub *search,int num);
+// MAIN FUNC STARTSSSSSSSSSSSSs
+int main(){
+    faculty professor;
+    info student;
+    subject book;
+    //now comes to use data base of all 
+    int choose;
+    printf(" Enter 1 For  Student Hub \n Enter 2 For Faculty Hub \n Enter 3 For Subject Hub \n Enter 4 For Fun & Games.\n");
+    printf("Enter Your Choice =");
+    scanf("%d",&choose);
+    if ( choose ==1 ){
+        int user_student;
+        printf("WELCOME TO STUDENT HUB.\n Enter 1 For Adding Student Details \n Enter 2 For Display The Student Info\n Enter 3 For Searching Student Info\n Enter 4 For Deleting Student Info.\n");
+        printf("Enter Your Choice=");
+        scanf("%d",&user_student);
+        getchar();
+        int run=1;
+        int length;
+        while(run !=0){
+            switch(user_student){
+                case 1:
+                printf("Enter The Total Entries=");
+                scanf("%d",&length);
+                    student_add(&student);
+                    break;
+                case 2:
+                    printf("Enter The Total Entries=");
+                    scanf("%d",&length);
+                    display_std(&student,length);
+                    break;
+                case 3:
+                    search_std(&student,length);
+                    break;
+                case 4:
+                    printf("Enter The Total Entries=");
+                    scanf("%d",&length);
+                    delete_std(&student,length);
+                    break;
+                default:
+                    printf("NOT A VALID CHOICE!");
+            }
+            printf("Enter Your Function To perform=");
+            scanf("%d",&user_student);
+            printf("Want To Go To Student Hub\n 1->Yes \n 0->No.\nEnter Your Choice");
+            scanf("%d",&run);
+            
+        }
+        
+    }else if (choose==2){
+        int faculty_user;
+        printf("WELCOME TO FACULTY HUB.\nEnter 1 For Adding Faculty.\n  Enter 2 For Displaying Faculty\n    Enter 3 For Searching Faculty \n            Enter 4 For Deleting.\n");
+        printf("Enter Your Choice =");
+        scanf("%d",&faculty_user);
+        int run=1;
+        int length;
+        while (run !=0){
+            switch (faculty_user)
+            {
+            case 1:
+                printf("Enter The Total Entries=");
+                scanf("%d",&length);
+                add_fac(&professor);
+                break;
+            case 2:
+                printf("Enter The Total Entries=");
+                scanf("%d",&length);
+                display_faculty(&professor,length);
+                break;
+            case 3:
+                printf("Enter The Total Entries=");
+                scanf("%d",&length);
+                search_fac(&professor,length);
+                break;
+            case 4:
+                printf("Enter The Total Entries=");
+                scanf("%d",&length);
+                delete_fac(&professor,length);
+            default:
+                printf("INVALID INPUT!!");
+            }
+            printf("Enter The Function You Wanna Perform.\n");
+            scanf("%d",&faculty_user);
+            printf("Want to Be In The Hub Again \n 1->Yes\n0->No.\n");
+            scanf("%d",&run);
+            
+        }
+    }else if(choose==3){
+        printf("WELCOME TO SUBJECT HUB \n Enter 1 To Add Subject \n Enter 2 To Display Subject \n Enter 3 To Search Subject.\n");
+        int subject_user,run=1;
+        printf("Enter Your Choice =");
+        scanf("%d",&subject_user);
+        int length;
+        while (run !=0){
+            switch (subject_user){
+                case 1:
+                    printf("Enter The Total Entries=");
+                    scanf("%d",&length);
+                    add_subject(&book);
+                    break;
+                case 2:
+                    printf("Enter The Total Entries=");
+                    scanf("%d",&length);
+                    display_sub(&book,length);
+                    break;
+                case 3:
+                    printf("Enter The Total Entries=");
+                    scanf("%d",&length);
+                    search_sub(&book,length);
+                    break;
+                default:
+                    printf("INVALID INPUT !!");
+                
+            }
+            printf("Enter The Function =");
+            scanf("%d",&subject_user);
+            printf("Want to Be In The Hub Again \n 1->Yes\n0->No.\n");
+            scanf("%d",&run);
+            
+        }
+    }
+    else if(choose==4){
+        printf("WELCOME TO FUN & GAMES\n Enter 1-> Rock Paper & Scissor Game \n Enter 2-> Guessing Game.\n ");
+        int game_user,Run=1;
+        int user_score,comp_score;
+        int comp_choice, user_choice;
+        int play;
+        int try=0;
+        printf("Enter Your Choice =");
+        scanf("%d",&game_user);
+        while(Run!=0){
+            switch (game_user){
+                case 1:
+                    printf("Enter the Round=");
+                    scanf("%d",&play);
+                    for(int i=0;i<play;i++){
+                        srand(time(0));
+                        printf("Enter Your Choice Rock--0,Paper--1& Scissor--2\n");
+                        comp_choice=rand()%3;
+                        scanf("%d",&user_choice);
+                        if (user_choice==0&&comp_choice==1|| user_choice==1&&comp_choice==2|| user_choice==2&& comp_choice==0){
+                            printf("Computer Wins !!\n");
+                            comp_score++;
+                            
+                        }
+                        else if (user_choice==comp_choice){
+                            printf("DRAW!!\n");
+                        }else{
+                            printf("User WINS!!\n");
+                            user_score++;
+                            
+                        }
+
+                    }
+                    if (user_score> comp_score){
+                        printf("User won\n");
+                    }else{
+                        printf("Comp Won \n");
+                    }
+                    user_choice=0;
+                    comp_choice=0;
+                    comp_score=0;
+                    user_score=0;
+                    break;
+            
+                case 2:
+                    srand(time(0));
+                    comp_choice= rand()%101;
+                    printf("Enter Your Guessed Number =");
+                    scanf("%d",&user_choice);
+                    while(user_choice!=comp_choice){
+                        
+                        if (user_choice> comp_choice){
+                            printf("Guessed Higher go low..Try Again \n");
+                            printf("Enter Your Guessed Number =");
+                            scanf("%d",&user_choice);
+                        }else if(user_choice<comp_choice){
+                            printf("Guessed Lower Go Higher..Try Again \n");
+                            printf("Enter Your Guessed Number =");
+                            scanf("%d",&user_choice);
+                        }
+                        try +=1;
+                    }
+                    printf("THE TOTAL TRY= %d.\n",try);
+                    printf("CONGRATS YOU GUESSED CORRECT...\n");
+                    break;
+                default:
+                printf("INVALID INPUT!!");
+            }
+        }
+        
+    }
+    return 0;
+}
+
+//main func ENDSSS
+int student_add(struct List *add){
+    int range;
+    printf("Enter The Info In The BLOCK LETTERS.\n");
+    printf("Enter the range of the number of students=");
+    scanf("%d",&range);
+    for (int i=0;i<range;i++){
+        printf("Enter The Student Name =");
+        getchar();
+        fgets(add[i].name,100,stdin);
+        printf("Enter The Student Stream=");
+        fgets(add[i].stream,100,stdin);
+        printf("Enter The Student Branch=");
+        fgets(add[i].branch,100,stdin);
+        printf("Enter The Student Address=");
+        fgets(add[i].address,100,stdin);
+        printf("Enter The Student Gender=");
+        fgets(add[i].gender,10,stdin);
+        printf("Enter The Stduent Roll No=");
+        scanf("%ld",&add[i].rollNo);
+        printf("Enter The Student Contact No=");
+        scanf("%ld",&add[i].phoneNumber);
+        printf("Enter The Student Age=");
+        scanf("%d",&add[i].age);
+    }
+    return range;
+}
+void search_std(struct List *search,int Range){
+    char search_by_stream[100];
+    long int search_by_rollno;
+    int choice;
+    int progress=0;
+    printf("If Wanna Search By Roll No ->1 or For By Stream->2.\n");
+    scanf("%d",&choice);
+
+    if (choice==1){
+        printf("Enter The Roll No Of The Student =");
+        scanf("%ld",&search_by_rollno);
+        for(int i =0;i<Range;i++){
+            if((search)->rollNo==search_by_rollno){
+                printf("Name =%s.\n",search[i].name);
+                printf("Age=%d.\n",search[i].age);
+                printf("Ph-No=%ld.\n",search[i].phoneNumber);
+                printf("Stream=%s.\n",search[i].stream);
+                printf("Branch=%s.\n",search[i].branch);
+                printf("Address=%s.\n",search[i].address);
+                printf("Gender=%s.\n",search[i].gender);
+                return;
+            }
+        
+        }
+    }
+    else{
+        printf("Enter The Stream =");
+        getchar();
+        fgets(search_by_stream,100,stdin);
+        for(int i =0;i<Range;i++){
+            if (strcmp(search_by_stream,search[i].stream)==0){
+                printf("Name =%s.\n",search[i].name);
+                printf("Age=%d.\n",search[i].age);
+                printf("Ph-No=%ld.\n",search[i].phoneNumber);
+                printf("Stream=%s.\n",search[i].stream);
+                printf("Branch=%s.\n",search[i].branch);
+                printf("Address=%s.\n",search[i].address);
+                printf("Gender=%s.\n",search[i].gender);
+                return;
+            }
+        }
+    }
+    printf("NOT FOUND !!");
+}
+void display_std(struct List *display,int rAnge){
+    for(int i=0;i<rAnge;i++){
+        if (display[i].address[0]=='\n'){
+            break;
+        }
+        printf("Name =%s \n",display[i].name);
+        printf("Age=%d \n",display[i].age);
+        printf("Ph-No=%ld \n",display[i].phoneNumber);
+        printf("Stream=%s \n",display[i].stream);
+        printf("Branch=%s \n",display[i].branch);
+        printf("Address=%s\n",display[i].address);
+        printf("Gender=%s\n",display[i].gender);
+    }
+}
+int add_fac(struct fac *add){
+    int RANGE;
+    printf("Enter The Faculty Total Number =");
+    scanf("%d",&RANGE);
+    printf("Enter The Info In BLOCK LETTERS\n");
+    for(int i=0;i<RANGE;i++){
+        printf("Enter Your Name=");
+        getchar();
+        fgets(add[i].name,100,stdin);
+        printf("Enter Your Gender=");
+        fgets(add[i].gender,10,stdin);
+        printf("Enter Your Address=");
+        fgets(add[i].address,100,stdin);
+        printf("Enter Your Branch=");
+        fgets(add[i].branch,100,stdin);
+        printf("Enter Your Age=");
+        scanf("%d",&add[i].id);
+        printf("Enter Your Phone Number=");
+        scanf("%ld",&add[i].contactno);
+        printf("Enter Your Work Experience= ");
+        scanf("%d",&add[i].workExp);
+    }
+    return RANGE;
+}
+void display_faculty(struct fac *display,int RANGE){
+    for (int i=0;i<RANGE;i++){
+        printf("Name=%s.\n",display[i].name);
+        printf("Age=%d.\n",display[i].id);
+        printf("Gender=%s.\n",display[i].gender);
+        printf("Address=%s.\n",display[i].address);
+        printf("Work Exp=%d.\n",display[i].workExp);
+        printf("Branch=%s.\n",display[i].branch);
+        printf("Contact=%d.\n",display[i].contactno);
+    }
+}
+void search_fac(struct fac *find,int range){
+    char Search_branch[100];
+    printf("Enter The Branch To Search The Faculty.");
+    getchar();
+    fgets(Search_branch,100,stdin);
+    for (int i =0;i<range;i++){
+        if (strcmp(find->branch,Search_branch)==0){
+            printf("Name=%s.\n",find[i].name);
+            printf("Age=%d.\n",find[i].id);
+            printf("Gender=%s.\n",find[i].gender);
+            printf("Work Experience=%d.\n",find[i].workExp);
+            printf("Branch=%s.\n",find[i].branch);
+            printf("Address=%s.\n",find[i].address);
+            printf("Contact No=%ld.\n",find[i].contactno);
+
+        }else{
+            printf("NONE!!");
+        } 
+    }  
+}
+
+int add_subject(struct sub *Add){
+    int num;
+    printf("Enter The Number Of Books=");
+    scanf("%d",&num);
+    for(int j=0;j<num;j++){
+        printf("Enter The Subject Name=");
+        getchar();
+        fgets(Add[j].subName,100,stdin);
+        printf("Enter The Subject Code=");
+        scanf("%d",&Add[j].subCode);
+        printf("Enter The Credit Of The Subject= ");
+        scanf("%d",&Add[j].credit);
+    }
+    return num;
+}
+void display_sub(struct sub *show,int num){
+    for(int k=0;k<num;k++){
+        printf("Subject Name=%s.\n",show[k].subName);
+        printf("Subject Code=%d.\n",show[k].subCode);
+        printf("Sunject credit=%d.\n",show[k].credit);
+    }
+}
+void search_sub(struct sub *search,int num){
+    int SUBCODE;
+    printf("Enter The Subject Code=");
+    scanf("%d",&SUBCODE);
+    for(int i =0;i<num;i++){
+        if(SUBCODE==search->subCode){
+            printf("Subject Name=%s.\n",search[i].subName);
+            printf("Subject Code=%d.\n",search[i].subCode);
+            printf("Sunject credit=%d.\n",search[i].credit);
+            }
+            else{
+            printf("NONE FOUND!");
+            }
+    }
+}
+int delete_std(struct List *del,int count){
+    long int roll;
+    int found=0;
+    printf("Enter The Roll No Of Student To Delete=");
+    scanf("%ld",&roll);
+    for (int i=0;i<count;i++){
+        if (del[i].rollNo==roll){
+            found=1;
+            for (int j = i; j < count; j++)
+            {
+                del[i]=del[j+1];
+            }
+            count--;
+            printf("Successfully Deleted \n");
+            break;
+            
+        }
+    }
+    if (!found){
+        printf("Student Roll No %ld Not Found",roll);
+    }
+    return count;
+}
+void delete_fac(struct fac *delete ,int count){
+    long int ID;
+    int found=0;
+    printf("Enter The Roll No Of Student To Delete=");
+    scanf("%ld",&ID);
+    for (int i=0;i<count;i++){
+        if (delete[i].id==ID){
+            found=1;
+            for (int j = i; j < count; j++)
+            {
+                delete[i]=delete[j+1];
+            }
+            count--;
+            printf("Successfully Deleted \n");
+            break;
+            
+        }
+    }
+    if (!found){
+        printf("Faculty Id  %ld Not Found\n",ID);
+    }
+}
